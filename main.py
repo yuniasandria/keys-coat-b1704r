@@ -15,9 +15,14 @@ def get_output_path():
     return entry_out
 
 
+def validate(line):
+    """Validate line length is within 1..160 characters."""
+    assert 1 <= len(line) <= 160, f"Line length {len(line)} not in 1..160"
+
+
 def main():
     line = "I was ready at eight. My keys had moved to the coat I swore I would never wear again."
-    assert 1 <= len(line) <= 160, f"Line length {len(line)} not in 1..160"
+    validate(line)
 
     output_path = get_output_path()
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
